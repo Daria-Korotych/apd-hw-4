@@ -20,5 +20,5 @@ Claude Code was the only AI tool.
   - Rejected: `assertionFailure` when saving favorites fails, because it can crash test builds.
   - I did not let the agent push or open the PR alone. I wanted to read the docs and the PR text first.
 - Local tests: 2026-12-04, Xcode 27.2, iPhone 17, commit `3d59b64`, README command → `** TEST SUCCEEDED **`, 17 unit and 9 UI tests, 0 failures.
-- CI: TODO after the PR run.
+- CI: did not start. GitHub could not give a `macos-15` runner: every job was cancelled after 15 minutes in the queue with 0 steps ("The job was not acquired by Runner of type hosted even after multiple attempts", "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times"). I re-ran it several times with the same result. PR run: https://github.com/Daria-Korotych/apd-hw-4/actions/runs/47391688017, push run: https://github.com/Daria-Korotych/apd-hw-4/actions/runs/47391687199. The local run above is the test evidence.
 - Risks: my Xcode is 27.2, the grader uses 26.3, so CI is the real check. The bonus is not done.
