@@ -22,21 +22,21 @@ final class FavoritesStoreTests: XCTestCase {
         super.tearDown()
     }
 
-    func testAddKeepsInsertionOrder() {
+    func testAddKeepsInsertionOrder() async {
         let store = FavoritesStore(fileURL: fileURL)
         store.add(milo)
         store.add(luna)
         XCTAssertEqual(store.cats.map(\.id), [milo.id, luna.id])
     }
 
-    func testAddingTwiceIsIdempotent() {
+    func testAddingTwiceIsIdempotent() async {
         let store = FavoritesStore(fileURL: fileURL)
         store.add(milo)
         store.add(milo)
         XCTAssertEqual(store.cats.map(\.id), [milo.id])
     }
 
-    func testRemoveThenReaddAppends() {
+    func testRemoveThenReaddAppends() async {
         let store = FavoritesStore(fileURL: fileURL)
         store.add(milo)
         store.add(luna)
@@ -45,7 +45,7 @@ final class FavoritesStoreTests: XCTestCase {
         XCTAssertEqual(store.cats.map(\.id), [luna.id, milo.id])
     }
 
-    func testPersistsAcrossInstances() {
+    func testPersistsAcrossInstances() async {
         let first = FavoritesStore(fileURL: fileURL)
         first.add(milo)
         first.add(luna)
@@ -56,18 +56,18 @@ final class FavoritesStoreTests: XCTestCase {
         XCTAssertFalse(second.contains(id: luna.id))
     }
 
-    func testRemoveAllPersists() {
+    func testRemoveAllPersists() async {
         let first = FavoritesStore(fileURL: fileURL)
         first.add(milo)
         first.removeAll()
         XCTAssertTrue(FavoritesStore(fileURL: fileURL).cats.isEmpty)
     }
 
-    func testMissingFileLoadsEmpty() {
+    func testMissingFileLoadsEmpty() async {
         XCTAssertTrue(FavoritesStore(fileURL: fileURL).cats.isEmpty)
     }
 
-    func testCorruptFileLoadsEmpty() throws {
+    func testCorruptFileLoadsEmpty() async throws {
         try Data(Self.corruptContents.utf8).write(to: fileURL)
         XCTAssertTrue(FavoritesStore(fileURL: fileURL).cats.isEmpty)
     }
